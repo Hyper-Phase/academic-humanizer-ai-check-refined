@@ -8,7 +8,7 @@ description: |
 license: MIT
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion]
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   compatibility: "claude-code codex morphmind opencode"
 ---
 
@@ -59,20 +59,33 @@ surrounding text before defining it again. Ask whether the concept needs a name 
 
 ## Sentence and paragraph flow
 
-- Give each sentence one main job. Keep the subject close to its verb. Split independent
-  steps when commas or nested qualifications interrupt the thought. Keep conditions,
-  exceptions and baselines with the claim they qualify. Rejoin fragments that hide a
-  comparison.
-- Start with information the reader can place, then add the new point. Let that point
-  lead into the next sentence or paragraph. Check that *the*, *this*, *these* and
-  pronouns have clear referents. *The agent receives example micrographs and a task
-  description. This description identifies the feature to segment.*
-- Repeat a technical term when the referent stays the same. Vary consecutive openings
-  only when the focus shifts or the rhythm improves. A change of subject can imply a
-  different actor. Check that the transition still describes who did what.
-- Remove empty emphasis, inflated novelty, stock openings and decorative transitions when
-  they obscure the point. A word such as *significant*, *novel* or *robust* needs a
-  specific meaning in context. Treat wording patterns as prompts to read the passage.
+- **Identify the relationship before editing.** Read the preceding and following sentences.
+  What does this sentence add, explain, qualify or compare? Check whether the reader needs
+  to know why the next step was taken. Preserve that relationship when shortening the text.
+- **Test a transition before cutting it.** Read both sentences with and without the phrase.
+  Keep even a short word such as *also*, *still* or *therefore* when removing it makes the
+  relationship harder to follow. In *Manual review takes time. Reviewers may also miss
+  subtle changes*, *also* links two distinct limitations. Cut a transition when the
+  connection is already clear without it. Never turn a sequence into a cause or imply
+  a contrast, purpose or result the evidence does not support.
+- **Connect paragraphs through their content.** Read the last sentence of one paragraph
+  and the first of the next together. If a comparison appears without a reason, name the
+  question it answers before listing the conditions. If the topic changes, use the shared
+  question, quantity or procedure to introduce the next point. A short clause can do this.
+  For example, *To assess agreement between observers, a second reader independently
+  scored the same images.* Include that purpose only if the study supports it.
+- **Keep related ideas together.** Give each sentence one main job and keep the subject
+  close to its verb. Split a sentence if nested clauses or a long list interrupt the thought.
+  Keep qualifications, exceptions and baselines beside the claims they limit. After a split,
+  check whether the new sentences read like disconnected instructions. Rejoin them or
+  restore the missing link. Keep a paragraph together when it develops a single point.
+- **Carry known information forward.** Start from a familiar subject and add the new point.
+  *The agent receives example micrographs and a task description. This description identifies
+  the feature to segment.* Check what *the*, *this*, *these* and pronouns refer to.
+  Repeat a technical term when its meaning stays the same. Vary openings when the focus
+  shifts or the rhythm improves. Keep the actor clear.
+- Remove empty emphasis, inflated novelty and stock openings when they obscure the point.
+  Words such as *significant*, *novel* or *robust* need a specific meaning in context.
   Respect meaningful repetition, formal terms, quotations and the author's punctuation
   preferences. In new prose, prefer simple punctuation and avoid em dashes.
 - Replace an abstract noun with a concrete verb when the action becomes clearer.
@@ -228,9 +241,11 @@ principles to proposals and use any separately supplied call requirements for th
 
 ## Final read and delivery
 
-1. Read the revised passage in context. Can the reader place each new term, understand
-   its purpose and follow the transition to the next point? Does each sentence advance
-   the argument? Remove only repetition that adds no meaning.
+1. Read the passage continuously, including the transitions into and out of the edited
+   text. Compare the logic before and after the edit. Can the reader follow each new term,
+   see why the next step follows and tell what is being compared? If an edit obscured a
+   link, restore the smallest phrase or sentence that makes it clear. Check especially for
+   links lost when trimming repetition, splitting sentences or moving material.
 2. Compare against the source for numbers, equations, units, qualifiers, negation,
    conditions, citations, actors and scope. Check the abstract, body and displays for
    agreement when available. Verify that protected text is unchanged. Flag unresolved
