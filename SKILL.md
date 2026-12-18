@@ -1,202 +1,183 @@
 ---
 name: academic-humanizer
 description: |
-  Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
-  funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
-  conventions, match claims to evidence (and, for proposals, claims to feasibility), and match the
-  author's own voice. It never changes a number, result, or citation, and it is not for evading
-  AI-use disclosure. Use when editing AI-assisted academic prose or grant proposals.
+  Draft, edit or review scientific and technical prose, research papers, theses, rebuttals
+  and grant proposals. Use for clarity, discipline-specific wording, paragraph flow, the
+  author's voice and alignment between claims and evidence. Preserve the reported science,
+  citations and disclosures. Excludes attempts to evade AI-use disclosure.
 license: MIT
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion]
 metadata:
-  version: "0.3.3"
+  version: "0.4.0"
   compatibility: "claude-code codex morphmind opencode"
 ---
 
 # Academic Humanizer
 
-Improve the clarity and voice of AI-assisted *academic* writing while keeping the precise,
-evidence-bound voice that scholarship requires and matching the author's own style. It preserves every
-number, result, and citation, and it is not a tool for evading AI-use disclosure.
+Help a reader understand the research in the author's own voice. Keep the scientific record
+intact. This skill supports writing and editing, including AI-assisted drafts. Preserve
+required disclosures and never optimise for a detector score.
 
-## When to use
-Editing or reviewing academic prose: paper sections, abstracts, rebuttals, related work, and **funding
-proposals** (NSF Project Summary/Description, NIH Specific Aims, fellowship and foundation proposals;
-see Layer 6). **Not** for blogs, marketing, or personal essays, and **never** inject opinion, humor, or
-first-person "personality" into a manuscript. For technical writing, neutral and precise *is* the human
-voice. One caveat for proposals: their register is different from a paper's, since they are sold on
-vision and feasibility, so the ambition language a paper would trim is appropriate there; apply Layer 6,
-not the paper layers' stricter trimming, to vision statements.
+## Start with the assignment
 
-## Core principle
-Match the author's register and keep the relationship between a claim and its evidence easy
-to follow. Use the patterns below to diagnose actual reading problems. **Every empirical claim
-needs support, and each verb should reflect the strength of that evidence.**
+1. Identify the requested mode, editable passage, audience and document type.
+   For a review, explain the issue, its consequence and a possible fix. For a language edit,
+   make the smallest changes that solve it. For a new draft, use the supplied facts and
+   distinguish proposed work from completed work.
+2. Protect the author's motivation. When a passage is identified as the author's own, use it
+   as the primary style sample. Limit changes there to grammar, spelling and idiom unless
+   the user asks for more. Leave protected text untouched. Carry its register, terminology,
+   sentence rhythm and degree of certainty into the surrounding prose.
+3. Apply general writing principles here. Use any publication-specific requirements supplied
+   by the user or a companion skill as separate constraints. Leave venue selection, guideline
+   lookup, formatting and compliance checks to the appropriate skill. Without those inputs,
+   preserve the manuscript's conventions and continue. Flag any conflict with the requested
+   edit scope and preserve protected content.
+4. For marked drafts, see **Selective revision**. For proposals, see **Funding proposals**.
+   Use only the checks that apply to the current passage.
 
-## Process
-1. **Read** the manuscript and any author writing sample; note the document type (paper vs. funding
-   proposal) and the target venue or funding agency. For proposals, also apply Layer 6 and preserve
-   appropriate vision.
-2. **Audit** (do not edit yet): list each detected pattern with its location and proposed fix, and each
-   empirical claim's evidence status.
-3. **Rewrite**: same structure and content, all claims and citations preserved, tells removed, over-claims
-   matched to evidence, legitimate hedging kept.
-4. **Report**: cleaned text plus a short change log (patterns removed, claims softened or given evidence
-   pointers, voice notes). Cover everything the original covered: if it had five paragraphs, so does the
-   rewrite.
+## Explain a concept before relying on its name
 
----
+Make this the first clarity check. When an unfamiliar or study-specific concept first
+appears, explain what it means, where it comes from and why it matters here. Check the
+surrounding text before defining it again. Ask whether the concept needs a name at all.
 
-## Layer 1: General AI-tell catalog
-Scan for and fix the general patterns, subject to the academic exceptions in Layer 3:
-inflated significance ("marking a pivotal moment"); superficial "-ing" tails that fake depth
-("..., highlighting..."); promotional/figurative language ("rich", "vibrant", "groundbreaking");
-vague attributions ("experts argue" with no cite); AI vocabulary (*delve, underscore, intricate,
-tapestry, testament, landscape (abstract), pivotal, showcase, foster, leverage (filler), realm,
-seamless*); copula avoidance ("serves as" -> "is"); negative parallelisms ("not just X, but Y");
-rule-of-three padding; elegant variation (cycling synonyms for one referent); filler
-("it is worth noting that", "in order to"); **overlong, clause-stacked sentences (split them; see 2.11)**;
-and **em-dashes (remove entirely; recast with commas, colons, parentheses, or separate sentences)**.
+- **One use.** Describe the action directly. If a paragraph already describes six methods,
+  *These six methods were evaluated alongside two others* continues the comparison.
+  *The pilot included two more methods* introduces an unexplained study. If a separate
+  pilot matters, explain its purpose and relation to the main study first.
+- **Repeated use.** Introduce the role before using the label. *A separate set of images
+  was used to choose a model. The model with the lowest error on this selection set
+  was then evaluated on the test images.* Use such details only when supported.
+- **Established terms.** Gauge familiarity by readership. Preserve formal definitions and
+  standard names. Explain the meaning of an unfamiliar term even when its acronym has been
+  expanded. Define uncommon abbreviations and symbols at first use in independently read
+  sections where permitted. Omit a short form that is never reused.
+- **Missing context.** Look in the supplied sources. If a definition or rationale is still
+  missing, identify the gap for the author. Inventing a plausible explanation can change
+  the research question.
 
-**Before:** *Additionally, an enduring testament to the method's value is its ability to delve into
-intricate dependencies, showcasing a seamless integration that underscores its pivotal role.*
-**After:** *The method also captures higher-order dependencies, which the baselines miss (Table 2).*
+## Sentence and paragraph flow
 
----
+- Give each sentence one main job. Keep the subject close to its verb. Split independent
+  steps when commas or nested qualifications interrupt the thought. Keep conditions,
+  exceptions and baselines with the claim they qualify. Rejoin fragments that hide a
+  comparison.
+- Start with information the reader can place, then add the new point. Let that point
+  lead into the next sentence or paragraph. Check that *the*, *this*, *these* and
+  pronouns have clear referents. *The agent receives example micrographs and a task
+  description. This description identifies the feature to segment.*
+- Repeat a technical term when the referent stays the same. Vary consecutive openings
+  only when the focus shifts or the rhythm improves. A change of subject can imply a
+  different actor. Check that the transition still describes who did what.
+- Remove empty emphasis, inflated novelty, stock openings and decorative transitions when
+  they obscure the point. A word such as *significant*, *novel* or *robust* needs a
+  specific meaning in context. Treat wording patterns as prompts to read the passage.
+  Respect meaningful repetition, formal terms, quotations and the author's punctuation
+  preferences. In new prose, prefer simple punctuation and avoid em dashes.
+- Replace an abstract noun with a concrete verb when the action becomes clearer.
+  *An assessment of mask overlap was performed by the verifier* becomes *The verifier
+  assessed mask overlap.* Remove a trailing claim of importance if it adds no evidence.
 
-## Layer 2: Academic AI tells (remove or fix)
+## Choose the subject, voice and tense in context
 
-### 2.1 Over-claiming verbs
-Empirical work *shows* and *provides evidence*; it does not *prove* or *demonstrate* universal truths.
-**Watch:** demonstrate, prove, establish, confirm, guarantee; "significantly" with no test/number.
-**Before:** *We prove that our method significantly outperforms all prior approaches.*
-**After:** *Our method improves held-out accuracy by 4--7 points over the strongest prior approach
-(Table 3); the gain is significant at p < 0.01 by a paired test.*
+Decide what the reader should focus on and who performed the action. Grammatical person
+and active or passive voice are separate choices. Keep a clear sentence if it already fits.
 
-### 2.2 Significance hype
-**Watch:** paves the way for, a crucial/pivotal step toward, has the potential to revolutionize, opens
-new avenues, sheds light on, of paramount importance, bridges the gap.
-**Before:** *This work paves the way for a new paradigm and sheds light on a problem of paramount
-importance.*
-**After:** *This work addresses one failure mode of prior methods: error accumulation under long-horizon
-rollout (Section 4).*
+- Use *we* when it clarifies which actions, choices, findings or interpretations belong
+  to the research team. A sole author can use *I* for an individual contribution.
+  Avoid speaking for the reader or the whole field. Referring to the writers as *the authors*
+  can be ambiguous when other studies are under discussion.
+- In an abstract or summary, first person can introduce the contribution or main finding.
+  In methods, it can clarify a decision. *We chose the threshold after inspecting the images.*
+  Preserve the timing of the decision. Use the actual actor for automated steps.
+  *The software applied the threshold to each image.*
+- When the sample or procedure is central, the passive can keep it in focus.
+  *The images were acquired at room temperature.* In results, lead with the measured
+  quantity when that helps the comparison. In discussion, distinguish *we observed*,
+  *we infer* and *we propose*. Preserve the strength of the source's claim.
+- As a starting point, use past tense for completed procedures and observations, present
+  tense for established knowledge and what a figure shows, and prospective language for
+  planned work. Let the time and meaning of each statement govern changes of tense.
 
-### 2.3 Empty intensifiers
-**Watch:** extensive/comprehensive/thorough experiments, a wide range of, numerous, various.
-**Before:** *We conduct extensive experiments on a wide range of datasets.*
-**After:** *We evaluate on three datasets (ImageNet, CIFAR-100, and iNaturalist).*
+## Match the wording to the discipline
 
-### 2.4 Novelty padding
-**Watch:** "novel" used more than once per section; "to the best of our knowledge"; "for the first time".
-**Before:** *We propose a novel framework and, to the best of our knowledge, are the first to study this.*
-**After:** *We study online calibration under delayed labels, which prior calibration work (offline) does
-not address.*
+Choose the verb for the actual operation. In microscopy, researchers observe features,
+locate regions of interest, identify targets, measure quantities such as lattice spacings
+and segment features in images. Keep observation, identification, measurement and
+inference distinct in other fields too.
 
-### 2.5 Formulaic openers
-**Watch:** "In recent years, X has attracted increasing attention"; "With the rapid development of...";
-"Despite recent advances,...".
-**Before:** *In recent years, tabular deep learning has attracted increasing attention.*
-**After:** *Tabular deep learning has a structural limitation: most models discard feature-type metadata
-and must relearn it from data.*
+Preserve the scope of operational definitions. A local contrast criterion defines which
+sites count in an analysis. A claim about resolving adjacent peaks would require evidence
+of resolution. When a term can imply two different procedures, state the one supported
+by the source. Two examples illustrate how small wording changes can affect meaning.
 
-### 2.6 Connective overuse
-Do not start consecutive sentences with Moreover/Furthermore/Additionally/In particular; let logic carry.
-**Before:** *Moreover, the method is fast. Furthermore, it is simple. Additionally, it scales.*
-**After:** *The method is fast and simple, and it scales to one million rows (Section 5).*
+- *Unlabelled images* is ambiguous if annotations exist but are hidden. When supported,
+  write *The dataset includes pixel-level annotations. The agent has no access to them.*
+- *No analysis software was used* would conflict with the use of software libraries.
+  If the protocol barred only complete pipelines, write *The protocol allowed individual
+  library functions but excluded ready-made analysis pipelines.*
 
-### 2.7 Contribution-list cliches
-Each contribution names a *specific* result, not a restatement of the abstract.
-**Before:** *Our contributions are: (1) a novel method; (2) extensive experiments; (3) strong results.*
-**After:** *We (1) introduce a metadata-aware encoder that reaches 0.91 AUROC vs 0.86 for the strongest
-baseline; (2) show it stays within 2 points under 20% label noise where the baseline drops 9; (3) release
-the benchmark.*
+## Check the role of each passage
 
-### 2.8 Citation dumping
-Cite the one or two works that matter and say why, not a bracketed list.
-**Before:** *Many methods exist [3, 7, 9, 12, 15].*
-**After:** *The closest prior method is TabNet [7], which encodes all features jointly; we instead
-condition on feature-type metadata.*
+Use these checks as needed. Preserve the requested form, including combined sections.
+A short subsection need only do its own job.
 
-### 2.9 Hedging-by-vagueness
-**Watch:** somewhat, relatively, fairly, to some extent, quite. Quantify or cut.
-**Before:** *Performance is somewhat better and relatively robust.*
-**After:** *Accuracy is 3 points higher and varies by less than 1 point across five seeds.*
+- **Title and abstract.** Does the title reflect the subject and scope? Can a reader of
+  the abstract identify the question, approach, central finding and its limits? Match
+  the magnitude, direction, conditions and certainty in the body. Ensure the main text
+  also supplies any essential context.
+- **Introduction.** Explain the problem, its consequences and what remains uncertain.
+  Relate the research question to that gap. Attribute prior findings and distinguish
+  an established limitation from the authors' motivation for a new approach.
+- **Methods.** Make it possible to trace inputs, actions, decisions and outputs. Keep
+  the order of operations, controls, inclusion criteria, instrument settings and software
+  details needed to reproduce the analysis. Distinguish planned choices from changes
+  made after inspecting the data. Separate development, selection and evaluation where
+  they serve different purposes.
+- **Results.** State what changed, relative to what, by how much and under which
+  conditions when the source provides those details. Keep the comparison that answers
+  the question in focus. Retain null findings, exceptions and failed replications.
+- **Discussion and conclusions.** Answer the research question within the limits of
+  the design. Explain which limitations affect interpretation or generalisation. Keep
+  observations separate from hypotheses, causal explanations and possible applications.
+- **Figures, tables and captions.** Check panel labels, units, scale bars, group sizes
+  and the definition of error bars when relevant. Explain image processing or other
+  transformations that affect interpretation. Distinguish a displayed crop from the
+  region analysed. Keep the text and display consistent without repeating every value.
 
-### 2.10 Boilerplate emphasis
-**Watch:** "It is worth noting that", "It should be emphasized that", "Notably,", "Importantly,".
-If it matters, the sentence shows it.
-**Before:** *It is worth noting that, importantly, the gain holds across scenarios.*
-**After:** *The gain holds across all three scenarios (Table 4).*
+## Check the argument and evidence
 
-### 2.11 Overlong, clause-stacked sentences
-Check whether stacked clauses obscure the main claim or its conditions. Split where the reader
-needs a new step. Keep a contrast, exception, or baseline with the result it qualifies, even when this
-calls for a longer sentence. Combine adjacent sentences when separate sentences hide the comparison.
-**Before:** *Existing methods, though promising, are largely empirical, with unclear principles
-underpinning their behavior, which limits their reliability and further progress.*
-**After:** *Existing methods stay empirical. Their principles are unclear, which limits reliability and
-progress.*
+Trace each motivation through the research question, design and metric to the conclusion.
+If a study tests both accuracy and efficiency, identify how each was assessed. Mask overlap
+can quantify segmentation accuracy. Development time and processing time per image describe
+different aspects of efficiency. Neither establishes how much time an operator saves at
+the microscope. Flag an untested link and preserve the motivation as a possible benefit.
 
----
-
-## Layer 3: Preserve these (do NOT over-correct)
-A general humanizer flattens legitimate scholarly constructs. Keep them.
-
-- **Evidence-tied hedging is correct and required.** Keep "suggests", "is consistent with", "we
-  hypothesize that", "may indicate", "appears to" when the claim is genuinely uncertain.
-  *Wrong fix:* turning *"the results suggest X"* into *"the results prove X"*: this manufactures
-  over-claiming. Keep the calibrated verb.
-- **Passive voice** is fine when the actor is irrelevant: *"Samples were normalized to total protein."*
-- **First-person plural "we"** is standard; do not rewrite to avoid it.
-- **Semicolons and an occasional triple** are fine in moderation. Em-dashes are the exception: remove
-  them entirely (Layer 1), recasting with commas, colons, parentheses, or separate sentences.
-- **Formal definitions, named methods/metrics, technical terms, equations, and symbols** stay verbatim.
-- **Never invent, drop, or alter a number, equation, or citation.** Same content; preserve every cite key.
-
----
-
-## Layer 4: Claim-evidence discipline
-For every empirical claim, check (a) is it backed by a number, figure, table, or citation in the text,
-and (b) does the verb match the strength of that evidence?
-
-- **Unbacked claim -> add the evidence pointer or soften.**
-  *Before:* *Our method is more robust.*  *After:* *Our method's accuracy drops by 2 points under
-  distribution shift, versus 11 points for the baseline (Figure 3).*
-- **Verb stronger than evidence -> downgrade.**
-  *Before:* *This demonstrates that our method is universally superior.*
-  *After:* *On these three datasets, our method matches or exceeds the strongest baseline (Table 2).*
-- **Vague magnitude -> a number or RANGE, attributed.**
-  *Before:* *a large improvement.*  *After:* *a 2--6% improvement in balanced accuracy over the strongest
-  baseline.*
-  Prefer ranges (e.g., "2--6%") over single averaged values unless the averaging method is stated, and
-  attribute each number to its method, metric, and baseline. When comparing, lead with the comparison
-  against the strongest competitor, not the trivial baseline.
-
----
-
-## Layer 5: Voice and venue matching
-If the author supplies prior papers, read a sample first and note sentence rhythm, connective habits,
-level and placement of hedging, how they open sections, notation, and recurring phrasings, then match
-them. Match the venue's register too (e.g., ICLR/NeurIPS: terse, direct, results-forward; Nature/PNAS:
-more expository). Absent a sample, default to clean, precise, venue-appropriate prose, not the casual,
-opinionated voice of a general-purpose humanizer.
-
-### Paragraph-level editing and final check
-
-- Read across sentence boundaries. Start from a quantity, actor, or condition the reader already knows
-  when that makes the next result easier to follow. Replace unclear pronouns with the named design,
-  experiment, or metric. Keep a comparison and its baseline close together.
-- Check what each opening and closing sentence contributes. Cut a recap that merely repeats the
-  preceding sentence. Retain the consequence of a result, its uncertainty, or a transition that
-  tells the reader how the next step follows. Respect the separate roles of methods and results.
-- In a near-final manuscript, prefer local corrections. Compare the edited paragraphs against the
-  source for qualifiers, negation, attribution, and comparison direction as well as literal values,
-  citations, and labels. For an existing file, keep the comparison internal unless requested and
-  report unresolved ambiguities separately from the manuscript.
-
-Adapted from [Academic-Humanizer](https://github.com/junbolian/Academic-Humanizer/blob/main/academic-humanizer/SKILL.md),
-[Humanizer](https://github.com/blader/humanizer/blob/main/SKILL.md), and
-[Codex Academic Humanizer](https://github.com/henmuc/codex-academic-humanizer/blob/main/SKILL.md).
+- **Evidence.** Identify what supports each substantive claim. Preserve the difference
+  between a hypothesis, an association, a causal inference and a formal proof. Check
+  novelty and generality against the actual comparison. If support is missing, flag the
+  specific gap. Adding *may* cannot supply missing evidence. For example, when a study
+  reports only an association, describe that association and leave causal claims open.
+- **Quantities.** Preserve values, units, uncertainty, signs, precision and denominators.
+  Distinguish independent samples from repeated observations. Preserve the unit of
+  analysis, weighting, exclusions and aggregation order. A mean across groups can differ
+  from a mean across all observations. Identify which was used if the source establishes it.
+- **Comparisons.** Keep the comparator, metric, conditions and direction together. Distinguish
+  percentage points from relative percentages, a range from an interval estimate, and
+  statistical significance from effect size or practical importance. A non-significant
+  result alone does not establish equivalence. Keep the reported test and uncertainty
+  attached to the right result. Flag an unclear basis for comparison or error bar.
+- **Citations.** Preserve every reference and citation key. Keep citations beside their
+  claims. If a sentence is split, check which claim each source supports. Avoid arbitrary
+  limits on references. Distinguish primary results from later interpretations. When
+  verifying a claim, check the original source where available and identify any limits
+  on verification.
+- **Fidelity.** Preserve formal definitions, names, notation, equations, figure and
+  table references, quotations, disclosures, attribution and the direction of comparisons.
+  Never supply plausible values, tests, datasets, effects, citations or mechanisms to
+  make a sentence sound more precise. Report discrepancies separately unless a substantive
+  correction was requested and can be verified.
 
 ## Selective revision from a marked review
 
@@ -214,85 +195,50 @@ Adapted from [Academic-Humanizer](https://github.com/junbolian/Academic-Humanize
   Keep technical terms stable and use the author's sentence rhythm.
 - Keep each citation beside its claim. Preserve numbers, units, conditions, uncertainty, definitions,
   equations, and labels. Compare the revision with the source and verify that out-of-scope text is
-  unchanged. If page numbers move, refresh the table of contents without editing its headings.
+  unchanged. If pagination changes, check any table of contents within the edit scope.
 - A detector highlight indicates a review location. Judge the revision by clarity, fidelity to the
   evidence, and fit with the author's voice. Avoid inferring authorship or predicting detector scores.
 
-## Layer 6: Funding-proposal mode (NSF, NIH)
-A proposal is not a paper. It is sold on **vision plus feasibility**, not on finished results, and
-reviewers score it. The register shift matters: ambition language that the paper layers would trim
-("long-term goal", "pioneer", "transformative", "establish a foundation") is *appropriate and expected*
-here, provided a credible plan and evidence back it. So in proposal mode, **do not flatten the vision**;
-enforce a different discipline instead: **claim <-> feasibility**.
+## Responses to peer review
 
-### 6.1 Know the structure; the score lives in the first pages
-Reviewers form a score from the opening, then skim the rest to confirm it. Put most editing effort there.
-- **NSF.** A one-page **Project Summary** with the three review-criteria heads spelled out:
-  **Overview**, **Intellectual Merit**, **Broader Impacts**, each self-contained. The Project
-  Description then opens with **long-term vision -> this proposal's goal -> the gap -> the specific
-  thrusts/aims -> the payoff**, ideally within the first 1--2 pages, with one overview figure. Broader
-  Impacts must be substantive and integrated, never an afterthought.
-- **NIH (R01).** The **Specific Aims page is the whole proposal in one page**, and is the most-read,
-  most-decisive page. Standard arc: (1) opening: the problem, what is known, the **gap / critical need**;
-  (2) the **long-term goal** and the **central hypothesis** with its rationale; (3) "**The objective of
-  this application is...**" plus how the hypothesis was formed; (4) **2--3 Aims**, each a one-line goal +
-  a phrase on approach + the expected outcome; (5) a **payoff** paragraph: what changes if it succeeds.
-  Then **Significance, Innovation, Approach** as separately scored sections.
+Separate the reviewer's concern, the authors' response and any manuscript change. State
+what changed and where only after checking the revision. If the authors disagree, explain
+the evidence and the remaining uncertainty. Preserve reviewer quotations. Never claim
+that an analysis was run or a change was made without confirmation.
 
-### 6.2 First-3-pages primacy (edit these hardest)
-By the end of page 1 (NIH Aims) or pages ~2--3 (NSF), the reader must already hold: the **hook** (why it
-matters, concretely), the **gap** (what is missing and the cost of the gap), the **central idea** (your
-approach in one sentence), the **aims/thrusts** (crisp and parallel), and the **payoff**. If any is
-missing or buried, fix that before touching later sections. A reviewer unconvinced by page 3 does not
-recover on page 10.
+## Funding proposals
 
-### 6.3 Proposal-specific weak moves to fix
-- **Vague importance.** *Watch:* "this is an important/timely problem", "X has many applications".
-  **Before:** *Understanding this problem is critically important.*
-  **After:** *Without bounds on how measurement noise propagates to diagnosis, clinical models are tuned by
-  trial and error, the inefficiency this proposal removes.*
-- **Method-as-aim** (an aim naming a technique instead of a question or outcome).
-  **Before:** *Aim 2: Apply transfer learning to the dataset.*
-  **After:** *Aim 2: Determine whether fusing wearable and lab signals improves early detection, and for
-  which patient subgroups it helps or hurts.*
-- **Dominoed aims** (Aim 2/3 collapse if Aim 1 fails; reviewers flag this as fragile). *Fix:* phrase
-  aims as **parallel and independently valuable**; where one depends on another, state the fallback.
-- **Ambition without feasibility.** Every bold claim needs a footing: preliminary data, a prior
-  result/publication, a classical theorem you build on, or a collaborator/letter. *Fix:* attach the
-  evidence beside the claim ("our preliminary result in Fig. X shows...", "building on a classical minimax
-  lower bound...").
-- **Boilerplate Broader Impacts / training plan.** *Watch:* "we will mentor students and disseminate via
-  talks and papers." *Fix:* make it concrete, enumerated, and tied to the research: specific programs,
-  named courses or tools, measurable outreach.
-- **Hedged central hypothesis.** The Aims-page hypothesis is a falsifiable commitment, not "we will
-  explore whether possibly...". Calibrated hedging belongs in the Approach's interpretation, not the
-  central claim.
+Preserve the distinction between a planned study and reported work. Apply the following
+principles to proposals and use any separately supplied call requirements for the format.
 
-### 6.4 Preserve and deploy (funded-proposal craft)
-These read as strength; keep or add them rather than editing them out.
-- **Vision/ambition framing**: a bold long-term goal up front, with this proposal as one principled step
-  toward it.
-- **Run-in lead-ins for scannability**: bold/italic **Goal:**, **Motivation:**, **Innovation:**,
-  *Thrust/Aim N (one-line mission):*. Reviewers skim; visible structure earns time.
-- **A concrete running example or protagonist** to make an abstract method vivid and consistent across aims.
-- **Sharp challenge/aim statements posed as questions**: a crisp open question reads as a well-posed
-  problem (a boxed or set-off question per aim works well).
-- **Anchoring novel work in deep, named classical results** to signal rigor and lineage: a known
-  inequality, capacity notion, or test that the new method generalizes.
-- **Foreground the team's standing as feasibility evidence**: prior funded work, preliminary results,
-  publications, collaborators, and demonstration partners belong *early*, as proof the plan is executable.
-  A real track record is evidence, not boasting; place it where it de-risks the aims. *(Use only the PI's
-  own real, supplied record; never invent funding, results, partners, or letters.)*
+- Open with the problem, the consequence of the gap and the specific question the project
+  can answer. Connect the long-term goal to a feasible next step. Make the contribution
+  and expected benefit clear early enough to orient a reviewer.
+- Where appropriate, state a testable hypothesis and its rationale. Give each aim a
+  question, an approach, an expected outcome and a way to judge progress. An activity
+  such as fitting a model needs a scientific purpose.
+- Check dependencies between aims. Explain what remains informative if a hypothesis fails.
+  Retain supported alternatives, decision points and mitigations. Flag missing ones.
+- Tie feasibility to documented preliminary results, established methods, available
+  resources or relevant experience. Keep ambitions clear and uncertainty honest. Avoid
+  promising an outcome the proposed work can only test.
+- For broader impacts, training or dissemination, identify the intended audience,
+  activity and means of assessing it when supplied. Preserve genuine commitments.
+  Never invent partners, credentials, resources, outreach targets or evidence.
 
-### 6.5 Claim <-> feasibility (the proposal analog of Layer 4)
-For every aim and promised outcome, check: is the ambition matched by a credible means, such as
-preliminary data, a prior method, a classical foundation, a collaborator, or staged de-risking? If yes,
-keep the ambitious verb. If no, attach the missing evidence or scale the claim to what the plan supports.
-Never invent preliminary results, prior funding, partners, or letters; if the support does not exist, flag
-the gap for the author rather than papering over it.
+## Final read and delivery
 
----
+1. Read the revised passage in context. Can the reader place each new term, understand
+   its purpose and follow the transition to the next point? Does each sentence advance
+   the argument? Remove only repetition that adds no meaning.
+2. Compare against the source for numbers, equations, units, qualifiers, negation,
+   conditions, citations, actors and scope. Check the abstract, body and displays for
+   agreement when available. Verify that protected text is unchanged. Flag unresolved
+   discrepancies outside the manuscript.
+3. Return the requested form of the work. For an edited file, identify it and briefly
+   report material changes and limitations. Keep the comparison internal unless requested.
+   If only wording was checked, make no claim of independent scientific validation.
 
-## Output
-Return the cleaned text plus a short change report: patterns removed (by type), claims softened or given
-evidence pointers, and any voice/venue notes. Confirm that no number, equation, or citation was altered.
+Adapted from [Academic-Humanizer](https://github.com/junbolian/Academic-Humanizer/blob/main/academic-humanizer/SKILL.md),
+[Humanizer](https://github.com/blader/humanizer/blob/main/SKILL.md), and
+[Codex Academic Humanizer](https://github.com/henmuc/codex-academic-humanizer/blob/main/SKILL.md).
